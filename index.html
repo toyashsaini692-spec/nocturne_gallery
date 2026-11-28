@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturne Gallery</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="logo"><img src="logo.png" alt="logo"> NOCTURNE</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="btn">Book a Visit</a>
+  </nav>
+
+  <!-- Heading -->
+  <header>
+    <p class="small">2026 / Winter Exhibition</p>
+    <div class="head-row">
+      <h1>NEW EXHIBITION</h1>
+      <div class="tags">
+        <span>[ Now Showing ]</span>
+        <span>[ Limited Works ]</span>
+        <span>[ Hall 02 ]</span>
+      </div>
+      <div class="tags">
+        <span>Landscape</span>
+        <span>Still Life</span>
+        <span>Abstract</span>
+      </div>
+    </div>
+    <p class="hint">Click any painting to see its details</p>
+  </header>
+
+  <!-- Gallery: tabindex="0" lets a card be clicked to show its details -->
+  <main class="grid" id="gallery">
+
+    <!-- Big featured card -->
+    <div class="card big" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1762119594508-b9be29cd513d?w=1000&q=80" alt="Rainy Boulevard">
+      <div class="overlay">
+        <p class="small">Featured Work</p>
+        <h2>RAINY BOULEVARD</h2>
+        <p>Meera Raghavan</p>
+        <span class="price">₹4,80,000</span>
+      </div>
+      <div class="details"><h3>Rainy Boulevard</h3><p>Artist: Meera Raghavan</p><p>Medium: Oil on canvas</p><p>Size: 150 × 120 cm</p><p>Year: 2026</p><p>Price: ₹4,80,000</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1774013655455-c6f9f0f43bbf?w=600&q=80" alt="Green Stream">
+      <div class="info"><h3>Green Stream</h3><p>Arjun Desai</p><span>₹2,85,000</span></div>
+      <div class="details"><h3>Green Stream</h3><p>Artist: Arjun Desai</p><p>Medium: Oil on canvas</p><p>Size: 90 × 70 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1579783928621-7a13d66a62d1?w=600&q=80" alt="Wildflower Girl">
+      <div class="info"><h3>Wildflower Girl</h3><p>Lena Okafor</p><span>₹1,90,000</span></div>
+      <div class="details"><h3>Wildflower Girl</h3><p>Artist: Lena Okafor</p><p>Medium: Oil on linen</p><p>Size: 80 × 60 cm</p><p>Year: 2024</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&q=80" alt="Shepherd's Road">
+      <div class="info"><h3>Shepherd's Road</h3><p>Kenji Mori</p><span>₹2,20,000</span></div>
+      <div class="details"><h3>Shepherd's Road</h3><p>Artist: Kenji Mori</p><p>Medium: Oil on canvas</p><p>Size: 100 × 80 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1578926375605-eaf7559b1458?w=600&q=80" alt="River Boat">
+      <div class="info"><h3>River Boat</h3><p>Meera Raghavan</p><span>₹1,65,000</span></div>
+      <div class="details"><h3>River Boat</h3><p>Artist: Meera Raghavan</p><p>Medium: Oil on canvas</p><p>Size: 90 × 60 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card wide" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1770129703548-e1ced0e4f118?w=600&q=80" alt="Colour Storm">
+      <div class="info"><h3>Colour Storm</h3><p>Sofia Lind</p><span>₹98,000</span></div>
+      <div class="details"><h3>Colour Storm</h3><p>Artist: Sofia Lind</p><p>Medium: Acrylic on canvas</p><p>Size: 60 × 60 cm</p><p>Year: 2026</p></div>
+    </div>
+
+    <div class="card wide" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1582561424760-0321d75e81fa?w=600&q=80" alt="The Voyage">
+      <div class="info"><h3>The Voyage</h3><p>Arjun Desai</p><span>₹2,10,000</span></div>
+      <div class="details"><h3>The Voyage</h3><p>Artist: Arjun Desai</p><p>Medium: Oil on board</p><p>Size: 120 × 80 cm</p><p>Year: 2024</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1783416981880-c4c800834b23?w=600&q=80" alt="Haystack Fields">
+      <div class="info"><h3>Haystack Fields</h3><p>Lena Okafor</p><span>₹82,000</span></div>
+      <div class="details"><h3>Haystack Fields</h3><p>Artist: Lena Okafor</p><p>Medium: Oil on canvas</p><p>Size: 70 × 50 cm</p><p>Year: 2026</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1578301996581-bf7caec556c0?w=600&q=80" alt="Cabin Gate">
+      <div class="info"><h3>Cabin Gate</h3><p>Sofia Lind</p><span>₹1,25,000</span></div>
+      <div class="details"><h3>Cabin Gate</h3><p>Artist: Sofia Lind</p><p>Medium: Oil on canvas</p><p>Size: 80 × 60 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1784296868172-63d4bf536538?w=600&q=80" alt="River Rapids">
+      <div class="info"><h3>River Rapids</h3><p>Ravi Kumar</p><span>₹1,40,000</span></div>
+      <div class="details"><h3>River Rapids</h3><p>Artist: Ravi Kumar</p><p>Medium: Watercolour on paper</p><p>Size: 56 × 76 cm</p><p>Year: 2026</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=600&q=80" alt="Untitled No. 7">
+      <div class="info"><h3>Untitled No. 7</h3><p>Anya Petrova</p><span>₹1,75,000</span></div>
+      <div class="details"><h3>Untitled No. 7</h3><p>Artist: Anya Petrova</p><p>Medium: Acrylic on canvas</p><p>Size: 100 × 100 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card wide" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=600&q=80" alt="Time and Flowers">
+      <div class="info"><h3>Time &amp; Flowers</h3><p>Kenji Mori</p><span>₹2,05,000</span></div>
+      <div class="details"><h3>Time &amp; Flowers</h3><p>Artist: Kenji Mori</p><p>Medium: Oil on panel</p><p>Size: 60 × 45 cm</p><p>Year: 2024</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&q=80" alt="Classic Bouquet">
+      <div class="info"><h3>Classic Bouquet</h3><p>Ravi Kumar</p><span>₹90,000</span></div>
+      <div class="details"><h3>Classic Bouquet</h3><p>Artist: Ravi Kumar</p><p>Medium: Oil on canvas</p><p>Size: 50 × 40 cm</p><p>Year: 2025</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1688588426729-dc4f7bdb8fbe?w=600&q=80" alt="Quiet Pond">
+      <div class="info"><h3>Quiet Pond</h3><p>Anya Petrova</p><span>₹1,10,000</span></div>
+      <div class="details"><h3>Quiet Pond</h3><p>Artist: Anya Petrova</p><p>Medium: Oil on linen</p><p>Size: 90 × 60 cm</p><p>Year: 2026</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1579783902915-f0b0de2c2eb3?w=600&q=80" alt="Fruit Garland">
+      <div class="info"><h3>Fruit Garland</h3><p>Sofia Lind</p><span>₹1,55,000</span></div>
+      <div class="details"><h3>Fruit Garland</h3><p>Artist: Sofia Lind</p><p>Medium: Oil on canvas</p><p>Size: 70 × 50 cm</p><p>Year: 2024</p></div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1782849324101-3ae636a0e270?w=600&q=80" alt="Olive Grove">
+      <div class="info"><h3>Olive Grove</h3><p>Kenji Mori</p><span>₹1,60,000</span></div>
+      <div class="details"><h3>Olive Grove</h3><p>Artist: Kenji Mori</p><p>Medium: Oil on canvas</p><p>Size: 90 × 70 cm</p><p>Year: 2025</p></div>
+    </div>
+    <div class="card wide" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1781099192614-4a38468b6663?w=600&q=80" alt="Blue Irises">
+      <div class="info"><h3>Blue Irises</h3><p>Sofia Lind</p><span>₹1,35,000</span></div>
+      <div class="details"><h3>Blue Irises</h3><p>Artist: Sofia Lind</p><p>Medium: Oil on canvas</p><p>Size: 60 × 50 cm</p><p>Year: 2026</p></div>
+    </div>
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1782849494146-596db4cc305d?w=600&q=80" alt="Cypress Moon">
+      <div class="info"><h3>Cypress Moon</h3><p>Ravi Kumar</p><span>₹2,40,000</span></div>
+      <div class="details"><h3>Cypress Moon</h3><p>Artist: Ravi Kumar</p><p>Medium: Oil on linen</p><p>Size: 80 × 60 cm</p><p>Year: 2026</p></div>
+    </div>
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&q=80" alt="Fragments">
+      <div class="info"><h3>Fragments</h3><p>Anya Petrova</p><span>₹1,15,000</span></div>
+      <div class="details"><h3>Fragments</h3><p>Artist: Anya Petrova</p><p>Medium: Acrylic on canvas</p><p>Size: 100 × 100 cm</p><p>Year: 2025</p></div>
+    </div>
+    <div class="card" tabindex="0">
+      <img src="https://images.unsplash.com/photo-1577720580479-7d839d829c73?w=600&q=80" alt="Deer Falls">
+      <div class="info"><h3>Deer Falls</h3><p>Meera Raghavan</p><span>₹2,60,000</span></div>
+      <div class="details"><h3>Deer Falls</h3><p>Artist: Meera Raghavan</p><p>Medium: Oil on canvas</p><p>Size: 120 × 90 cm</p><p>Year: 2024</p></div>
+    </div>
+
+  </main>
+
+  <!-- More button -->
+  <div class="more"><a href="more.html" class="btn more-btn">View More Art →</a></div>
+
+  <!-- Features strip -->
+  <section class="features" id="about">
+    <div><h4>★ Original Art</h4><p>Every piece is one of a kind.</p></div>
+    <div><h4>✓ Verified</h4><p>Checked by the gallery.</p></div>
+    <div><h4>◷ Guided Tours</h4><p>Daily at 12:00 and 17:00.</p></div>
+    <div><h4>₹ View Only</h4><p>Prices shown, no online sales.</p></div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div>
+      <h2>CONTACT</h2>
+      <p>12 MG Road, Bengaluru</p>
+      <p>hello@nocturne.gallery</p>
+      <p>+91 98765 43210</p>
+    </div>
+    <div>
+      <h2>HOURS</h2>
+      <p>Tue – Sun: 11:00 – 19:00</p>
+      <p>Monday: Closed</p>
+      <p>Entry: ₹250</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo"><img src="logo.png" alt="logo"> NOCTURNE<p>© 2026 All rights reserved · Images: Unsplash</p></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p>Follow us: @nocturne.gallery</p>
+  </footer>
+
+</body>
+</html>
