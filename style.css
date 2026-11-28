@@ -4,11 +4,13 @@
   --bg:#0c0a08; --panel:#161310; --line:#2a241d; --text:#f1e9dc; --mute:#a2978a;
   --gold:#d4af6a; --green:#3ddc84; --serif:'Instrument Serif',Georgia,serif;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--text);font:400 15px/1.6 'Manrope',sans-serif;padding:0 clamp(16px,4vw,56px)}
 a{color:var(--mute);text-decoration:none;transition:color .2s}
-a:hover,.active{color:var(--text)}
+.active{color:var(--text)}
+@media(hover:hover){a:hover{color:var(--text)}}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 ul{list-style:none;display:flex;gap:28px;font-size:14px}
 .small{color:var(--gold);font-size:13px;letter-spacing:.02em}
@@ -21,7 +23,7 @@ ul{list-style:none;display:flex;gap:28px;font-size:14px}
 .logo img{width:34px;height:34px;border-radius:8px}
 .nav ul a.active{border-bottom:1px solid var(--gold);padding-bottom:3px}
 .btn{display:inline-block;border:1px solid var(--gold);padding:9px 20px;border-radius:99px;font-size:13px;font-weight:500;color:var(--gold);transition:.2s;background:none;font-family:inherit;cursor:pointer}
-.btn:hover{background:var(--gold);color:var(--bg)}
+@media(hover:hover){.btn:hover{background:var(--gold);color:var(--bg)}}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
 
 /* Heading */
@@ -33,11 +35,13 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,10vw,132px);lin
 .hint{margin-top:22px;font-size:13px;color:var(--mute)}
 
 /* Filter bar */
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 22px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search-row{margin-left:auto}
 .chip{background:none;border:1px solid var(--line);color:var(--mute);padding:7px 16px;border-radius:99px;font:500 13px 'Manrope',sans-serif;cursor:pointer;transition:.2s}
-.chip:hover{color:var(--text);border-color:var(--mute)}
+@media(hover:hover){.chip:not(.on):hover{color:var(--text);border-color:var(--mute)}}
 .chip.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
-.tools input{margin-left:auto;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;font-size:13px}
+.search-row input{min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;font-size:13px}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 
 /* Gallery */
@@ -46,7 +50,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,10vw,132px);lin
 .card[hidden]{display:none}
 .card img{width:100%;height:300px;object-fit:cover;display:block;background:var(--panel);
   border:6px solid #1d1914;outline:1px solid var(--line);transition:transform .5s,filter .3s}
-.card:hover img{transform:scale(1.02);filter:brightness(1.08)}
+@media(hover:hover){.card:hover img{transform:scale(1.02);filter:brightness(1.08)}}
 .card:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 .info{padding:12px 2px 0}
 .info h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15}
@@ -107,20 +111,62 @@ footer .logo p{font:400 11px 'Manrope',sans-serif;color:var(--mute);display:bloc
 footer ul{font-size:13px}
 
 @media(max-width:700px){
-  .menu-btn{display:block}
+  .menu-btn{display:block;width:44px;height:44px}
   .nav>ul,.nav>.btn{display:none}
-  .nav.open>ul{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px}
+  .nav.open{background:var(--bg)}
+  .nav.open>ul{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 100%);overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px}
   .nav.open>ul a{display:block;padding:14px 0}
-  .card.big,.card.wide{grid-column:span 1}
-  .card.big img{min-height:420px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  header{padding:36px 0 24px}
+  /* artist filters: one swipeable row, search underneath */
+  .filter-bar{display:block}
+  .tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*clamp(16px,4vw,56px));margin-right:calc(-1*clamp(16px,4vw,56px));padding:4px clamp(16px,4vw,56px)}
+  .tools::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:40px}
+  .search-row{margin-top:8px}
+  .search-row input{width:100%;min-height:44px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .card.big,.card.wide{grid-column:1/-1;grid-row:auto}
   .card img{height:200px}
+  .card.wide img{height:230px}
+  .card.big img{height:440px;min-height:0}
+  .overlay{padding:20px}
   .info h3{font-size:18px}
-  .tools input{margin-left:0;width:100%}
-  .modal-box{grid-template-columns:1fr;overflow:auto}
-  .modal-box img{max-height:45vh}
   .features div{border-right:0;border-bottom:1px solid var(--line)}
+  .features div:last-child{border-bottom:0}
+  .contact{margin:36px 0}
+  .contact div,.contact form{padding:22px;min-width:0}
+  .contact p{overflow-wrap:anywhere}
   footer{flex-direction:column;text-align:center}
+  footer .logo{flex-wrap:wrap;justify-content:center}
+  footer .logo p{width:100%}
+  footer ul{gap:8px}
+  footer ul a{display:block;padding:10px}
 }
-@media(max-width:420px){.grid{grid-template-columns:1fr}.card.big img{min-height:340px}}
+/* inputs below 16px make iPhones zoom in on tap */
+@media(max-width:700px),(pointer:coarse){.search-row input,.form input,.form textarea{font-size:16px}}
+.contact{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+
+/* Popup on phones: the whole sheet scrolls, Previous/Next stay at the bottom */
+@media(max-width:700px){
+  .modal{padding:0;display:block}
+  .modal-box{display:block;height:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0}
+  .modal-box img{display:block;height:auto;max-height:55vh;padding-top:64px}
+  .modal-text{overflow:visible;padding:22px 20px 0}
+  .modal-text h3{font-size:34px}
+  .modal-nav{position:sticky;bottom:0;background:var(--panel);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+  .modal-nav .btn{flex:1;min-height:46px}
+  .x{top:10px;right:12px}
+}
+/* Phone held sideways: picture on the left, details scroll on the right */
+@media(max-height:500px) and (orientation:landscape){
+  .modal{display:block;padding:0}
+  .modal-box{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);height:100%;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0}
+  .modal-box img{height:100%;min-height:0;max-height:none;padding:8px}
+  .modal-text{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 0}
+  .modal-text h3{font-size:30px;padding-right:48px}
+  .modal-nav{position:sticky;bottom:0;margin-top:auto;background:var(--panel);padding:10px 0}
+  .x{top:10px;right:12px}
+  .card.big img{height:320px;min-height:0}
+}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}.card img,.card.wide img{height:260px}.card.big img{height:360px}.logo{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

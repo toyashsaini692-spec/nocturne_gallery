@@ -7,6 +7,10 @@
   mb.className = 'menu-btn'; mb.setAttribute('aria-label', 'Menu'); mb.textContent = '☰';
   mb.onclick = () => { nav.classList.toggle('open'); mb.textContent = nav.classList.contains('open') ? '✕' : '☰'; };
   nav.appendChild(mb);
+  const closeMenu = () => { nav.classList.remove('open'); mb.textContent = '☰'; };
+  nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeMenu(); });
+  window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 
   /* Gallery: filter, search, modal */
   const grid = $('.grid');
@@ -18,14 +22,19 @@
 
     const tools = document.createElement('div');
     tools.className = 'tools';
-    tools.innerHTML = ['All', ...artists].map(a => `<button class="chip${a === 'All' ? ' on' : ''}">${a}</button>`).join('') +
-      '<input type="search" placeholder="Search paintings" aria-label="Search paintings">';
-    grid.before(tools);
+    tools.innerHTML = ['All', ...artists].map(a => `<button class="chip${a === 'All' ? ' on' : ''}">${a}</button>`).join('');
+    const searchRow = document.createElement('div');
+    searchRow.className = 'search-row';
+    searchRow.innerHTML = '<input type="search" placeholder="Search paintings" aria-label="Search paintings">';
+    const bar = document.createElement('div');
+    bar.className = 'filter-bar';
+    bar.append(tools, searchRow);
+    grid.before(bar);
     const empty = document.createElement('p');
     empty.className = 'empty'; empty.hidden = true;
     empty.textContent = 'No paintings match. Try another artist or clear the search.';
     grid.after(empty);
-    const search = $('input', tools);
+    const search = $('input', searchRow);
 
     function apply() {
       const q = search.value.trim().toLowerCase();
@@ -63,6 +72,15 @@
       modal = document.createElement('div');
       modal.className = 'modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
       document.body.appendChild(modal); document.body.style.overflow = 'hidden'; render();
+      history.pushState({ painting: true }, '');
+      let x0 = null, y0 = 0;
+      modal.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+      modal.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+        x0 = null;
+      }, { passive: true });
       modal.addEventListener('click', e => {
         if (e.target === modal || e.target.classList.contains('x')) close();
         else if (e.target.classList.contains('prev')) step(-1);
@@ -70,7 +88,9 @@
       });
     }
     function step(d) { const n = visible().length; idx = (idx + d + n) % n; render(); }
-    function close() { modal && modal.remove(); modal = null; document.body.style.overflow = ''; }
+    function remove() { modal && modal.remove(); modal = null; document.body.style.overflow = ''; }
+    function close() { if (!modal) return; remove(); if (history.state && history.state.painting) history.back(); }
+    window.addEventListener('popstate', remove);
     grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(c); });
     grid.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) open(e.target); });
     document.addEventListener('keydown', e => {
