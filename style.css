@@ -119,6 +119,24 @@ h1, h2, h3 {
   height: 100%;
 }
 
+/* Badi card ka naam aur price photo ke upar */
+.big .info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 25px;
+  background: linear-gradient(transparent, #0c0a08);
+}
+
+.big .info h3 {
+  font-size: 40px;
+}
+
+.big .info p {
+  color: #f1e9dc;
+}
+
 /* Details: pehle chhupi rehti hain, click par photo ke upar aati hain */
 .details {
   display: none;
