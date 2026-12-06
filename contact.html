@@ -10,40 +10,35 @@
 <body>
 
   <!-- Navbar -->
-  <nav class="nav">
+  <div class="nav">
     <div class="logo"><img src="logo.png" alt="logo"> NOCTURNE</div>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#gallery">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-    </ul>
-    <a href="contact.html" class="btn">Book a Visit</a>
-  </nav>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </div>
 
-  <!-- Heading -->
-  <header>
+  <div class="heading">
     <p class="small">Contact Us</p>
     <h1>GET IN TOUCH</h1>
-  </header>
+  </div>
 
-  <section class="contact">
-
-    <!-- Details -->
-    <div>
-      <h2>VISIT</h2>
+  <div class="boxes two">
+    <div class="box">
+      <h3>VISIT</h3>
       <p>12 MG Road, Bengaluru, Karnataka 560001</p>
       <p>hello@nocturne.gallery</p>
       <p>+91 98765 43210</p>
-      <h2 class="gap">HOURS</h2>
+      <h3 class="space">HOURS</h3>
       <p>Tue – Sun: 11:00 – 19:00</p>
       <p>Monday: Closed</p>
       <p>Entry: ₹250</p>
     </div>
 
-    <!-- Form -->
-    <form class="form">
-      <h2>SEND A MESSAGE</h2>
+    <form class="box" id="form">
+      <h3>SEND A MESSAGE</h3>
       <label for="name">Name</label>
       <input type="text" id="name" placeholder="Your name" required>
 
@@ -53,22 +48,16 @@
       <label for="msg">Message</label>
       <textarea id="msg" rows="5" placeholder="Write your message"></textarea>
 
-      <button type="submit" class="btn">Send</button>
+      <button type="submit" class="button">Send</button>
+      <p class="ok" id="ok"></p>
     </form>
-
-  </section>
+  </div>
 
   <!-- Footer -->
-  <footer>
-    <div class="logo"><img src="logo.png" alt="logo"> NOCTURNE<p>© 2026 All rights reserved · Images: Unsplash</p></div>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#gallery">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
+  <div class="footer">
+    <p>© 2026 Nocturne Gallery · Images: Unsplash</p>
     <p>Follow us: @nocturne.gallery</p>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
